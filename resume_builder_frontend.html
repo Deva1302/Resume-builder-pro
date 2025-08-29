@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder Pro</title>
+    <link rel="stylesheet" href="/resume_builder_styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Resume Builder Pro</h1>
+            <p>Create professional resumes in minutes</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="personal">Personal Info</button>
+                <button class="tab-btn" data-tab="education">Education</button>
+                <button class="tab-btn" data-tab="experience">Experience</button>
+                <button class="tab-btn" data-tab="projects">Projects</button>
+                <button class="tab-btn" data-tab="skills">Skills</button>
+                <button class="tab-btn" data-tab="preview">Preview</button>
+            </div>
+
+            <!-- Personal Information Tab -->
+            <div class="tab-content active" id="personal-tab">
+                <h2>Personal Information</h2>
+                <form id="personal-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" name="country">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn URL</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    <div class="form-group">
+                        <label for="github">GitHub URL</label>
+                        <input type="url" id="github" name="github" placeholder="https://github.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="summary">Professional Summary</label>
+                        <textarea id="summary" name="summary" rows="4" placeholder="Brief professional summary..."></textarea>
+                        <button type="button" class="enhance-btn" data-field="summary">✨ Enhance with AI</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Education Tab -->
+            <div class="tab-content" id="education-tab">
+                <h2>Education</h2>
+                <div id="education-list"></div>
+                <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+            </div>
+
+            <!-- Experience Tab -->
+            <div class="tab-content" id="experience-tab">
+                <h2>Work Experience</h2>
+                <div id="experience-list"></div>
+                <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+            </div>
+
+            <!-- Projects Tab -->
+            <div class="tab-content" id="projects-tab">
+                <h2>Projects</h2>
+                <div id="projects-list"></div>
+                <button type="button" class="add-btn" onclick="addProject()">+ Add Project</button>
+            </div>
+
+            <!-- Skills Tab -->
+            <div class="tab-content" id="skills-tab">
+                <h2>Skills</h2>
+                <form id="skills-form">
+                    <div class="form-group">
+                        <label for="technicalSkills">Technical Skills</label>
+                        <textarea id="technicalSkills" name="technicalSkills" rows="3" placeholder="e.g., JavaScript, Python, React, Node.js (comma separated)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="softSkills">Soft Skills</label>
+                        <textarea id="softSkills" name="softSkills" rows="3" placeholder="e.g., Leadership, Communication, Problem Solving (comma separated)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="languages">Languages</label>
+                        <textarea id="languages" name="languages" rows="2" placeholder="e.g., English (Native), Spanish (Intermediate)"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Preview Tab -->
+            <div class="tab-content" id="preview-tab">
+                <h2>Resume Preview</h2>
+                <div class="preview-actions">
+                    <button type="button" class="btn btn-primary" onclick="generatePreview()">Generate Preview</button>
+                    <button type="button" class="btn btn-success" onclick="downloadPDF()">Download PDF</button>
+                    <button type="button" class="btn btn-secondary" onclick="saveResume()">Save Resume</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadResume()">Load Saved Resume</button>
+                </div>
+                <div id="resume-preview" class="resume-preview"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/resume_builder_script.js"></script>
+</body>
+</html>

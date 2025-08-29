@@ -1,0 +1,20 @@
+{
+  "name": "resume-builder-pro",
+  "version": "1.0.0",
+  "description": "A professional resume builder with AI enhancement and PDF generation",
+  "main": "resume_builder_server.js",
+  
+  "scripts": {
+    "start": "node resume_builder_server.js",
+    "dev": "nodemon resume_builder_server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "puppeteer": "^23.3.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
